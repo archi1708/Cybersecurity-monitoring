@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSecure Monitoring</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#030b1d,#08152e,#001f3f);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 50px;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00ffff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:18px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+background:#00ffff;
+color:#000;
+box-shadow:0 0 15px #00ffff;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+color:#00ffff;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:10px;
+background:#00ffff;
+color:#000;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #00ffff;
+}
+
+/* SECTION */
+.section{
+padding:80px 40px;
+text-align:center;
+}
+
+.section h2{
+font-size:42px;
+margin-bottom:40px;
+color:#00ffff;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,255,255,.15);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px #00ffff;
+}
+
+.card h3{
+color:#00ffff;
+margin-bottom:15px;
+}
+
+/* GRAPH */
+.graph{
+display:flex;
+justify-content:center;
+align-items:flex-end;
+gap:20px;
+height:300px;
+margin-top:40px;
+}
+
+.bar{
+width:55px;
+background:#00ffff;
+border-radius:8px 8px 0 0;
+animation:move 2s infinite alternate;
+}
+
+.bar1{height:120px;}
+.bar2{height:220px;}
+.bar3{height:160px;}
+.bar4{height:260px;}
+.bar5{height:180px;}
+
+@keyframes move{
+from{transform:scaleY(.7);}
+to{transform:scaleY(1);}
+}
+
+/* FOOTER */
+footer{
+padding:20px;
+text-align:center;
+background:#000;
+margin-top:50px;
+}
+
+/* CHAT */
+.chat-widget{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:9999;
+}
+
+.chat-btn{
+background:#00ffff;
+color:#000;
+padding:14px 20px;
+border:none;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px #00ffff;
+}
+
+.chat-box{
+width:340px;
+height:500px;
+background:#0b1220;
+border:1px solid #00ffff;
+border-radius:18px;
+overflow:hidden;
+display:none;
+margin-top:10px;
+}
+
+.chat-header{
+background:#00ffff;
+color:#000;
+padding:14px;
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+}
+
+.chat-close{
+cursor:pointer;
+font-size:22px;
+}
+
+.team-list{
+padding:12px;
+background:#111a2d;
+}
+
+.member{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+font-size:14px;
+}
+
+.status{
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+}
+
+.online{
+background:#00ff88;
+color:#000;
+}
+
+.offline{
+background:red;
+}
+
+.chat-messages{
+height:250px;
+overflow-y:auto;
+padding:12px;
+background:#0f172a;
+}
+
+.msg{
+padding:10px;
+border-radius:10px;
+margin:8px 0;
+max-width:80%;
+font-size:14px;
+}
+
+.bot{
+background:#1e293b;
+}
+
+.user{
+background:#00ffff;
+color:#000;
+margin-left:auto;
+}
+
+.chat-input{
+display:flex;
+gap:8px;
+padding:10px;
+background:#111a2d;
+}
+
+.chat-input input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+}
+
+.chat-input button{
+background:#00ffff;
+border:none;
+padding:10px 14px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+nav{
+flex-direction:column;
+gap:15px;
+padding:20px;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.hero p{
+font-size:16px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">CyberSecure</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#dashboard">Dashboard</a></li>
+<li><a href="#threats">Threats</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div>
+<h1>Cybersecurity Monitoring</h1>
+<p>Real-time network protection, malware detection, threat alerts, firewall analytics and enterprise cyber defense system.</p>
+<button class="btn" onclick="alert('Monitoring Started')">Start Monitoring</button>
+</div>
+</section>
+
+<section class="section" id="dashboard">
+<h2>Live Security Dashboard</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Threat Alerts</h3>
+<p id="threatCount">23 Threats Today</p>
+</div>
+
+<div class="card">
+<h3>Firewall Status</h3>
+<p>Protected</p>
+</div>
+
+<div class="card">
+<h3>Malware Scan</h3>
+<p>No Risk Found</p>
+</div>
+
+<div class="card">
+<h3>Traffic Speed</h3>
+<p>Stable</p>
+</div>
+</div>
+
+<div class="graph">
+<div class="bar bar1"></div>
+<div class="bar bar2"></div>
+<div class="bar bar3"></div>
+<div class="bar bar4"></div>
+<div class="bar bar5"></div>
+</div>
+
+</section>
+
+<section class="section" id="threats">
+<h2>Threat Intelligence</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Phishing Attack</h3>
+<p>Emails blocked successfully.</p>
+</div>
+
+<div class="card">
+<h3>Ransomware</h3>
+<p>Suspicious files quarantined.</p>
+</div>
+
+<div class="card">
+<h3>DDoS Attack</h3>
+<p>Traffic filtered live.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2>Need Help?</h2>
+<button class="btn" onclick="toggleChat()">Connect Team</button>
+</section>
+
+<footer>
+© 2026 CyberSecure Monitoring System
+</footer>
+
+<!-- CHAT -->
+<div class="chat-widget">
+
+<button class="chat-btn" onclick="toggleChat()">💬 Live Support</button>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+Cyber Team
+<span class="chat-close" onclick="toggleChat()">×</span>
+</div>
+
+<div class="team-list">
+<div class="member">
+<span>Rahul</span>
+<span class="status online">Online</span>
+</div>
+
+<div class="member">
+<span>Priya</span>
+<span class="status online">Online</span>
+</div>
+
+<div class="member">
+<span>John</span>
+<span class="status offline">Offline</span>
+</div>
+</div>
+
+<div class="chat-messages" id="chatMessages">
+<div class="msg bot">Hello 👋 Welcome to Support.</div>
+<div class="msg bot">How can we help you?</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function toggleChat(){
+let box=document.getElementById("chatBox");
+box.style.display=(box.style.display==="block")?"none":"block";
+}
+
+function sendMessage(){
+let input=document.getElementById("userInput");
+let msg=input.value.trim();
+
+if(msg==="") return;
+
+let area=document.getElementById("chatMessages");
+
+area.innerHTML += '<div class="msg user">'+msg+'</div>';
+input.value="";
+
+setTimeout(function(){
+area.innerHTML += '<div class="msg bot">Our security team received your request.</div>';
+area.scrollTop=area.scrollHeight;
+},800);
+
+area.scrollTop=area.scrollHeight;
+}
+
+/* threat count auto change */
+setInterval(function(){
+let num=Math.floor(Math.random()*50)+1;
+document.getElementById("threatCount").innerText=num+" Threats Today";
+},3000);
+
+/* online offline change */
+setInterval(function(){
+let status=document.querySelectorAll(".status");
+
+status.forEach(function(item){
+if(Math.random()>0.5){
+item.className="status online";
+item.innerText="Online";
+}else{
+item.className="status offline";
+item.innerText="Offline";
+}
+});
+},7000);
+</script>
+
+</body>
+</html>
